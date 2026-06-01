@@ -23,12 +23,12 @@ RUN npm ci --omit=dev
 # Copy built output from builder stage
 COPY --from=builder /app/dist ./dist
 
-# Expose port
-EXPOSE 3000
+# Expose port (Đã sửa thành 5050 khớp với file .env)
+EXPOSE 5050
 
-# Health check for ECS
+# Health check for ECS (Đã sửa cổng thành 5050)
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://localhost:3000/ || exit 1
+  CMD wget --no-verbose --tries=1 --spider http://localhost:5050/ || exit 1
 
 # Start the application
 CMD ["node", "dist/main"]
